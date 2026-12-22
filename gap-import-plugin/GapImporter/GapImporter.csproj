@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>GapImporter</RootNamespace>
+    <AssemblyName>GapImporter</AssemblyName>
+    <Version>1.0.0</Version>
+    <Description>Autodesk Revit 2026 插件: 从 JSON + 几何文件导入 GAP 模型</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Revit API 引用 (需要在安装 Revit 2026 的机器上添加) -->
+    <!-- <Reference Include="RevitAPI">
+      <HintPath>$(ProgramFiles)\Autodesk\Revit 2026\RevitAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(ProgramFiles)\Autodesk\Revit 2026\RevitAPIUI.dll</HintPath>
+    </Reference> -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+</Project>

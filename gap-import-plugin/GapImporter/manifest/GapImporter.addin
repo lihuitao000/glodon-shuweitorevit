@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!--
+  Revit 2026 插件注册清单
+  放置于: %AppData%\Autodesk\Revit\Addins\2026\GapImporter.addin
+  
+  开发调试时将 DLL 路径替换为实际编译输出路径
+-->
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Name>GAP 模型导入器</Name>
+    <Assembly>REPLACE_WITH_BUILD_PATH\GapImporter.dll</Assembly>
+    <AddInId>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</AddInId>
+    <FullClassName>GapImporter.Commands.GapImportCommand</FullClassName>
+    <VendorId>GLODON_TO_REVIT</VendorId>
+    <VendorDescription>GAP to Revit importer v1.0 - 从广联达数维 GAP 格式导入到 Autodesk Revit 2026</VendorDescription>
+    <DebugMode>False</DebugMode>
+    <Text>导入 GAP 模型</Text>
+    <VisibilityMode>AlwaysVisible</VisibilityMode>
+    <LongDescription>从 GNA 导出的 JSON + 几何文件导入建筑模型到 Revit 2026。支持原生元素创建（墙/柱/梁/楼板/门窗）和 DirectShape 回退路径。</LongDescription>
+  </AddIn>
+</RevitAddIns>

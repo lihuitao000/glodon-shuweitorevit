@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!--
+  广联达数维 GNA 插件注册清单
+  放置于: %AppData%\Glodon\GNA\Addins\GapExporter.addin
+-->
+<GNAAddIns>
+  <AddIn Type="Command">
+    <Name>GAP 模型导出器</Name>
+    <Assembly>REPLACE_WITH_BUILD_PATH\GapExporter.dll</Assembly>
+    <AddInId>B2C3D4E5-F6A7-8901-BCDE-F23456789012</AddInId>
+    <FullClassName>GapExporter.Commands.GapExportCommand</FullClassName>
+    <VendorId>GLODON_TO_REVIT</VendorId>
+    <VendorDescription>GAP Exporter v1.0 - 从广联达数维导出为 Revit 可导入格式</VendorDescription>
+    <Text>导出为 Revit 格式</Text>
+    <LongDescription>将当前 GNA 文档中的模型导出为 JSON + 几何文件，供 Revit 端导入插件读取。</LongDescription>
+  </AddIn>
+</GNAAddIns>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>GapExporter</RootNamespace>
+    <AssemblyName>GapExporter</AssemblyName>
+    <Version>1.0.0</Version>
+    <Description>Glodon GNA 插件: 将 GAP 模型导出为 Revit 可导入的中间格式</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- GNA SDK 引用 (需要在本机安装 GNA 后添加) -->
+    <!-- <Reference Include="Glodon.GNA.SDK">
+      <HintPath>$(GNAInstallDir)\GDMP\Bin\Glodon.GNA.SDK.dll</HintPath>
+    </Reference> -->
+    <!-- 同时需要 Newtonsoft.Json -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+</Project>

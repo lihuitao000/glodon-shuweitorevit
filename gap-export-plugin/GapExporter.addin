@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  GapExporter 插件加载清单
+  放置位置: E:\Program Files\Glodon\GARCH\ExternalAddins\GapExporter.addin
+-->
+<AddIns>
+  <AddIn Type="Command">
+    <Name>GapExporter - 导出为 Revit 格式</Name>
+    <Assembly>..\..\..\..\..\e:\shuwei-gnatorevit\gap-export-plugin\bin\Release\GapExporter.dll</Assembly>
+    <FullClassName>GapExporter.GapExportCommand</FullClassName>
+    <AddInId>B2C3D4E5-F6A7-8901-BCDE-F23456789012</AddInId>
+    <VendorId>GAP2REVIT</VendorId>
+    <VendorDescription>GAP to Revit Exporter v1.0</VendorDescription>
+  </AddIn>
+</AddIns>

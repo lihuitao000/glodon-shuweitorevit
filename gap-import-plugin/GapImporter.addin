@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Revit 2026 插件清单
+  放置位置: %AppData%\Autodesk\Revit\Addins\2026\GapImporter.addin
+-->
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Name>GapImporter - 导入 GAP 模型为可编辑 Revit 元素</Name>
+    <Assembly>GapImporter.dll</Assembly>
+    <AddInId>C3D4E5F6-A7B8-9012-CDEF-345678901234</AddInId>
+    <FullClassName>GapImporter.GapImportCommand</FullClassName>
+    <VendorId>GAP2REVIT</VendorId>
+    <VendorDescription>GAP to Revit Importer v1.0 - 生成可编辑 Revit 原生元素</VendorDescription>
+    <Text>导入 GAP 模型</Text>
+    <VisibilityMode>AlwaysVisible</VisibilityMode>
+  </AddIn>
+</RevitAddIns>
