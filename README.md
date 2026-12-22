@@ -2,6 +2,8 @@
 
 广联达数维 GAP 模型 → Autodesk Revit 原生可编辑元素 的完整工具链。
 
+**支持 Revit 2020 / 2021 / 2022 / 2023 / 2024 / 2025 / 2026 全系列**
+
 ## 架构
 
 ```
@@ -82,6 +84,7 @@ shuwei-gnatorevit/
 
 - **GNA 几何提取**: 用 `CustomExporter + IExportContext` 遍历 `GraphicsBody.ToMesh(0.5mm, 0.5rad, false)`
 - **Revit 原生元素**: 用 `Wall.Create(doc, curve, wallTypeId, levelId, height, offset, flip, structural)`
+- **跨版本兼容**: 编译时引用 Revit 2020 API, 运行时通过反射检测 `Floor.Create` 新 API (2022+) 自动回退到 `doc.Create.NewFloor` (2020-2021)
 - **单位转换**: GNA 毫米 → Revit 英尺 (`/ 304.8`)
 - **C# 版本**: net472 + C# 5 兼容代码（GNA 自带编译器版本低）
 

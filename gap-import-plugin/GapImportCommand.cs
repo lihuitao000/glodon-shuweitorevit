@@ -210,7 +210,7 @@ namespace GapImporter
             return true;
         }
 
-        /// <summary>创建可编辑楼板: 用 bbox 矩形作为轮廓</summary>
+        /// <summary>创建可编辑楼板: 用 bbox 矩形作为轮廓 (兼容 Revit 2020-2026)</summary>
         private static bool CreateFloor(ExportElement elem, ImportContext ctx)
         {
             if (ctx.DefaultFloorType == null || ctx.DefaultLevel == null) return false;
@@ -226,13 +226,45 @@ namespace GapImporter
 
             if (Math.Abs(maxX - minX) < 0.1 || Math.Abs(maxY - minY) < 0.1) return false;
 
-            CurveLoop loop = new CurveLoop();
-            loop.Append(Line.CreateBound(new XYZ(minX, minY, minZ), new XYZ(maxX, minY, minZ)));
-            loop.Append(Line.CreateBound(new XYZ(maxX, minY, minZ), new XYZ(maxX, maxY, minZ)));
-            loop.Append(Line.CreateBound(new XYZ(maxX, maxY, minZ), new XYZ(minX, maxY, minZ)));
-            loop.Append(Line.CreateBound(new XYZ(minX, maxY, minZ), new XYZ(minX, minY, minZ)));
+            XYZ p1 = new XYZ(minX, minY, minZ);
+            XYZ p2 = new XYZ(maxX, minY, minZ);
+            XYZ p3 = new XYZ(maxX, maxY, minZ);
+            XYZ p4 = new XYZ(minX, maxY, minZ);
 
-            Floor.Create(ctx.Doc, new List<CurveLoop> { loop }, ctx.DefaultFloorType.Id, ctx.DefaultLevel.Id);
+            // 优先用新 API: Floor.Create (Revit 2022+, 通过反射调用, 兼容编译期)
+            // 回退到旧 API: doc.Create.NewFloor (Revit 2020-2021)
+            CurveLoop loop = new CurveLoop();
+            loop.Append(Line.CreateBound(p1, p2));
+            loop.Append(Line.CreateBound(p2, p3));
+            loop.Append(Line.CreateBound(p3, p4));
+            loop.Append(Line.CreateBound(p4, p1));
+
+            // 反射尝试 Floor.Create(Document, IList<CurveLoop>, ElementId, ElementId)
+            System.Type floorType = typeof(Floor);
+            System.Reflection.MethodInfo createMethod = floorType.GetMethod(
+                "Create",
+                new System.Type[] { typeof(Document), typeof(IList<CurveLoop>), typeof(ElementId), typeof(ElementId) });
+
+            if (createMethod != null)
+            {
+                // Revit 2022+ 路径
+                createMethod.Invoke(null, new object[] {
+                    ctx.Doc,
+                    new List<CurveLoop> { loop },
+                    ctx.DefaultFloorType.Id,
+                    ctx.DefaultLevel.Id
+                });
+                return true;
+            }
+
+            // Revit 2020/2021 旧 API: doc.Create.NewFloor(CurveArray, FloorType, Level, bool)
+            CurveArray curveArray = new CurveArray();
+            curveArray.Append(Line.CreateBound(p1, p2));
+            curveArray.Append(Line.CreateBound(p2, p3));
+            curveArray.Append(Line.CreateBound(p3, p4));
+            curveArray.Append(Line.CreateBound(p4, p1));
+
+            ctx.Doc.Create.NewFloor(curveArray, ctx.DefaultFloorType, ctx.DefaultLevel, false);
             return true;
         }
 

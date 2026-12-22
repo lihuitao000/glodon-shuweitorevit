@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  GapImporter 跨版本 (Revit 2020-2026) 编译项目
+
+  使用方式:
+    方式1 (推荐): 用 编译并部署.ps1 自动检测 Revit 路径
+    方式2 (手动): MSBuild GapImporter.csproj -p:RevitInstallDir="C:\Program Files\Autodesk\Revit 2026"
+-->
 <Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
@@ -10,7 +17,12 @@
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <LangVersion>5</LangVersion>
+
+    <!-- Revit 安装目录 (可通过 -p:RevitInstallDir=... 覆盖) -->
+    <!-- 编译时建议用最低版本 Revit 2020, 运行时兼容 2020-2026 -->
+    <RevitInstallDir Condition=" '$(RevitInstallDir)' == '' ">C:\Program Files\Autodesk\Revit 2020</RevitInstallDir>
   </PropertyGroup>
+
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
     <OutputPath>bin\Release\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
@@ -19,27 +31,32 @@
     <PlatformTarget>x64</PlatformTarget>
     <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
+
   <ItemGroup>
-    <!-- Revit 2026 API 引用路径, 请根据实际安装路径调整 -->
+    <!-- Revit API 引用 (路径可配置) -->
     <Reference Include="RevitAPI">
-      <HintPath>C:\Program Files\Autodesk\Revit 2026\RevitAPI.dll</HintPath>
+      <HintPath>$(RevitInstallDir)\RevitAPI.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="RevitAPIUI">
-      <HintPath>C:\Program Files\Autodesk\Revit 2026\RevitAPIUI.dll</HintPath>
+      <HintPath>$(RevitInstallDir)\RevitAPIUI.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <!-- Newtonsoft.Json: 从 Nuget 获取或从 Revit 目录复制 -->
+
+    <!-- Newtonsoft.Json: Revit 自带, 从 Revit 目录引用 -->
     <Reference Include="Newtonsoft.Json">
-      <HintPath>C:\Program Files\Autodesk\Revit 2026\Newtonsoft.Json.dll</HintPath>
+      <HintPath>$(RevitInstallDir)\Newtonsoft.Json.dll</HintPath>
       <Private>false</Private>
     </Reference>
+
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
+
   <ItemGroup>
     <Compile Include="GapImportCommand.cs" />
   </ItemGroup>
+
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
